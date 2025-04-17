@@ -131,6 +131,12 @@ type Options struct {
 	// loading the HTML document.
 	ExtraHttpHeaders []ExtraHttpHeader
 
+	// CustomStealthJS provide an option to set user's local stealth.min.js,
+	// which should access by any web site(without CORS).
+	// You can generate the script by:
+	// https://github.com/berstend/puppeteer-extra/tree/master/packages/extract-stealth-evasions
+	CustomStealthJS string
+
 	// EmulatedMediaType is the media type to emulate, either "screen" or
 	// "print".
 	EmulatedMediaType string
@@ -138,6 +144,13 @@ type Options struct {
 	// OmitBackground hides the default white background and allows generating
 	// PDFs with transparency.
 	OmitBackground bool
+
+	// ClosePageAfterConverted is a flag that check chromium should close context
+	// page or not.
+	// If true, the context page will exec a page.Close call as end, the error
+	// result will be logged.
+	// Remember: error in this call won't be return.
+	ClosePageAfterConvert bool
 }
 
 // DefaultOptions returns the default values for Options.
@@ -154,8 +167,10 @@ func DefaultOptions() Options {
 		Cookies:                       nil,
 		UserAgent:                     "",
 		ExtraHttpHeaders:              nil,
+		CustomStealthJS:               "",
 		EmulatedMediaType:             "",
 		OmitBackground:                false,
+		ClosePageAfterConvert:         false,
 	}
 }
 

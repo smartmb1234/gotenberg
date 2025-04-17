@@ -41,8 +41,10 @@ func FormDataChromiumOptions(ctx *api.Context) (*api.FormData, Options) {
 		cookies                       []Cookie
 		userAgent                     string
 		extraHttpHeaders              []ExtraHttpHeader
+		customStealthJS               string
 		emulatedMediaType             string
 		omitBackground                bool
+		closePageAfterConvert         bool
 	)
 
 	form := ctx.FormData().
@@ -158,6 +160,7 @@ func FormDataChromiumOptions(ctx *api.Context) (*api.FormData, Options) {
 
 			return err
 		}).
+		String("customStealthJS", &customStealthJS, defaultOptions.CustomStealthJS).
 		Custom("emulatedMediaType", func(value string) error {
 			if value == "" {
 				emulatedMediaType = defaultOptions.EmulatedMediaType
@@ -172,7 +175,8 @@ func FormDataChromiumOptions(ctx *api.Context) (*api.FormData, Options) {
 
 			return nil
 		}).
-		Bool("omitBackground", &omitBackground, defaultOptions.OmitBackground)
+		Bool("omitBackground", &omitBackground, defaultOptions.OmitBackground).
+		Bool("closePageAfterConvert", &closePageAfterConvert, defaultOptions.ClosePageAfterConvert)
 
 	options := Options{
 		SkipNetworkIdleEvent:          skipNetworkIdleEvent,
@@ -186,8 +190,10 @@ func FormDataChromiumOptions(ctx *api.Context) (*api.FormData, Options) {
 		Cookies:                       cookies,
 		UserAgent:                     userAgent,
 		ExtraHttpHeaders:              extraHttpHeaders,
+		CustomStealthJS:               customStealthJS,
 		EmulatedMediaType:             emulatedMediaType,
 		OmitBackground:                omitBackground,
+		ClosePageAfterConvert:         closePageAfterConvert,
 	}
 
 	return form, options
